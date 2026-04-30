@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stream Bypass Attempt</title>
+    <style>
+        body { font-family: sans-serif; background: #121212; color: white; display: flex; flex-direction: column; align-items: center; padding: 50px; }
+        input { padding: 10px; width: 300px; border-radius: 4px; border: none; margin-bottom: 10px; }
+        button { padding: 10px 20px; background: #1a73e8; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #1557b0; }
+        #player-container { margin-top: 30px; width: 80%; max-width: 800px; }
+    </style>
+</head>
+<body>
+
+    <h2>Video Bypass Player</h2>
+    <p>Paste the Google Drive <b>File ID</b> below:</p>
+    <input type="text" id="fileId" placeholder="Example: 1aBcDeFgHiJkLmNoP...">
+    <button onclick="playVideo()">Load Video</button>
+
+    <div id="player-container"></div>
+
+    <script>
+        function playVideo() {
+            const id = document.getElementById('fileId').value.trim();
+            if (id === "") {
+                alert("Please enter a valid File ID.");
+                return;
+            }
+            
+            const container = document.getElementById('player-container');
+            // Using the preview link which sometimes bypasses standard viewer limits
+            container.innerHTML = `
+                <iframe 
+                    src="https://drive.google.com/file/d/${id}/preview" 
+                    width="100%" 
+                    height="450" 
+                    allow="autoplay">
+                </iframe>`;
+        }
+    </script>
+
+</body>
+</html>
